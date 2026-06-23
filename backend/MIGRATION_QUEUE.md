@@ -11,6 +11,7 @@ _Nessuna migrazione in attesa._
 | Model | Migration | Applied |
 |-------|-----------|---------|
 | All initial models (Utente, Robot, Sessione, Polizza, Pagamento, Token, Manutenzione, AnomalyLog, PolizzaHistory, ScontoHistory, NotificaPreferenza, EntryLog) | 0001_initial_schema_all_models | 2026-06-23 |
+| CampioneAggregato | 0002_campione_aggregato | 2026-06-23 |
 
 ## Notes
 
