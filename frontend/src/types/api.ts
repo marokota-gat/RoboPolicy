@@ -33,7 +33,7 @@ export interface FlottaFiltri {
   size?: number;
 }
 
-export type FlottaResponse = Paginated<Robot>;
+export type FlottaResponse = Robot[];
 
 // Percentage availability (T3.1.3.1)
 export interface MagazzinoDisponibilitaResponse {
@@ -198,6 +198,9 @@ export interface TokenMobileResponse {
   media_30gg: number;
   sconto_corrente: number; // 0.0 – MAX_tot
   proiezione_sconto: number;
+  s_tok?: number; // componente sconto token
+  s_man?: number; // componente sconto manutenzione virtuosa
+  ultima_sessione?: string; // ISO datetime dell'ultima sessione completata
 }
 
 // ---- System / sysadmin (Epic 5) ----

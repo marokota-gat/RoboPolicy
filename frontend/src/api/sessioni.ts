@@ -19,6 +19,14 @@ export const sessioniApi = {
 
   listByUtente: (utenteId: number, page = 1, size = 20) =>
     apiClient
-      .get<Paginated<Sessione>>(`/pazienti/${utenteId}/sessioni`, { params: { page, size } })
+      .get<Paginated<Sessione>>("/sessioni", { params: { paziente_id: utenteId, page, size } })
+      .then((r) => r.data),
+
+  listCurrent: (page = 1, size = 20) =>
+    apiClient.get<Paginated<Sessione>>("/sessioni", { params: { page, size } }).then((r) => r.data),
+
+  listByPazienteId: (pazienteId: number, page = 1, size = 20) =>
+    apiClient
+      .get<Paginated<Sessione>>("/sessioni", { params: { paziente_id: pazienteId, page, size } })
       .then((r) => r.data),
 };

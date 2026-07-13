@@ -24,6 +24,7 @@ export const polizzeApi = {
   getScontiStorico: (id: number) =>
     apiClient.get<ScontoHistoryEntry[]>(`/polizze/${id}/sconti`).then((r) => r.data),
 
+  // BF-05: path e payload corretti; bloccato su BB-04 (endpoint backend da implementare)
   previewCanone: (body: CanonePreviewRequest) =>
     apiClient.post<CanonePreviewResponse>("/polizze/preview-canone", body).then((r) => r.data),
 
@@ -31,4 +32,7 @@ export const polizzeApi = {
     apiClient
       .get<Paginated<Polizza>>("/polizze", { params: { page, size } })
       .then((r) => r.data),
+
+  elimina: (id: number) =>
+    apiClient.delete<void>(`/polizze/${id}`).then((r) => r.data),
 };

@@ -24,7 +24,7 @@ export function ModificaPolizzaModal({ polizza, storico, onModifica, isSubmittin
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.motivazione.trim()) return;
+    if (form.motivazione.trim().length < 10) return;
     onModifica({
       tipologia: form.tipologia !== polizza.tipologia ? form.tipologia : undefined,
       canone_base: Number(form.canone_base) !== polizza.canone_base ? Number(form.canone_base) : undefined,
@@ -87,12 +87,16 @@ export function ModificaPolizzaModal({ polizza, storico, onModifica, isSubmittin
                 </span>
                 <textarea
                   required
+                  minLength={10}
                   rows={3}
                   value={form.motivazione}
                   onChange={(e) => setForm((f) => ({ ...f, motivazione: e.target.value }))}
-                  placeholder="Indica il motivo della modifica..."
+                  placeholder="Indica il motivo della modifica (min. 10 caratteri)..."
                   className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
+                {form.motivazione.length > 0 && form.motivazione.trim().length < 10 && (
+                  <p className="mt-1 text-xs text-red-500">Minimo 10 caratteri richiesti.</p>
+                )}
               </label>
 
               <div className="flex gap-2 pt-1">
@@ -124,7 +128,7 @@ export function ModificaPolizzaModal({ polizza, storico, onModifica, isSubmittin
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
-                  {["Data", "Campo", "Precedente", "Nuovo", "Motivazione"].map((h) => (
+                  {["Data", "Autore", "Campo", "Precedente", "Nuovo", "Motivazione"].map((h) => (
                     <th key={h} className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                       {h}
                     </th>
@@ -135,6 +139,7 @@ export function ModificaPolizzaModal({ polizza, storico, onModifica, isSubmittin
                 {storico.map((entry) => (
                   <tr key={entry.id}>
                     <td className="whitespace-nowrap px-3 py-2 text-xs text-gray-500">{fmtDateTime(entry.ts)}</td>
+                    <td className="px-3 py-2 text-xs text-gray-500">#{entry.operatore_id}</td>
                     <td className="px-3 py-2 text-xs font-medium text-gray-700">{entry.campo_modificato}</td>
                     <td className="px-3 py-2 text-xs text-gray-500 line-through">{entry.valore_precedente}</td>
                     <td className="px-3 py-2 text-xs text-gray-800">{entry.valore_nuovo}</td>

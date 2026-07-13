@@ -16,8 +16,8 @@ export const robotsApi = {
   getDisponibilita: () =>
     apiClient.get<MagazzinoDisponibilitaResponse>("/robots/disponibilita").then((r) => r.data),
 
-  assegna: (body: AssegnaRobotRequest) =>
-    apiClient.post<Robot>("/robots/assegna", body).then((r) => r.data),
+  assegna: ({ robot_id, struttura_id }: AssegnaRobotRequest) =>
+    apiClient.post<Robot>(`/robots/${robot_id}/assegna`, { struttura_id }).then((r) => r.data),
 
   getStoricоUsura: (robotId: number) =>
     apiClient.get<StoricоUsuraResponse>(`/robots/${robotId}/usura`).then((r) => r.data),

@@ -1,6 +1,6 @@
 // Core entity types aligned to SQLAlchemy models in SPEC_ROBOPOLICY.md §3
 
-export type RobotStatus = "disponibile" | "in_uso" | "manutenzione" | "inattivo";
+export type RobotStatus = "DISPONIBILE" | "IN_USO" | "MANUTENZIONE" | "DISMESSO";
 
 export interface Robot {
   id: number;
@@ -10,6 +10,7 @@ export interface Robot {
   W_soglia: number;
   stato: RobotStatus;
   struttura_id: number | null;
+  struttura_nome: string | null;
   W_corrente: number;
 }
 
@@ -93,6 +94,8 @@ export interface PolizzaHistoryEntry {
   motivazione: string;
 }
 
+export type CausaSconto = "token_update" | "sessione_chiusa" | "intervento_tecnico";
+
 export interface ScontoHistoryEntry {
   id: number;
   polizza_id: number;
@@ -100,6 +103,7 @@ export interface ScontoHistoryEntry {
   sconto_man: number;
   sconto_tot: number;
   ts: string;
+  causa?: CausaSconto;
 }
 
 export interface EntryLog {
@@ -123,13 +127,14 @@ export interface Paziente {
   id: number;
   nome: string;
   cognome: string;
-  codice_fiscale: string;
+  codice_fiscale: string | null;
   email: string;
-  telefono: string | null;
+  telefono?: string | null;
   struttura_id: number | null;
-  robot_id: number | null;
-  data_nascita: string | null;
-  data_registrazione: string;
+  struttura_nome?: string | null;
+  robot_id?: number | null;
+  data_nascita?: string | null;
+  created_at?: string | null;
 }
 
 export interface Struttura {
