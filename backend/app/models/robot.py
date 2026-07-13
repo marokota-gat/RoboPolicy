@@ -2,7 +2,7 @@ import enum
 from datetime import datetime
 from typing import Optional
 
-from sqlalchemy import DateTime, Enum, Float, String, func
+from sqlalchemy import DateTime, Enum, Float, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -27,6 +27,7 @@ class Robot(Base):
     stato: Mapped[RobotStato] = mapped_column(
         Enum(RobotStato, name="robotstato"), default=RobotStato.DISPONIBILE, nullable=False
     )
+    struttura_id: Mapped[Optional[int]] = mapped_column(ForeignKey("strutture.id"), nullable=True, index=True)
     struttura_nome: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -37,3 +38,4 @@ class Robot(Base):
 
     sessioni: Mapped[list["Sessione"]] = relationship(back_populates="robot")  # noqa: F821
     polizze: Mapped[list["Polizza"]] = relationship(back_populates="robot")  # noqa: F821
+    struttura: Mapped[Optional["Struttura"]] = relationship(back_populates="robots")  # noqa: F821

@@ -25,3 +25,4 @@ class Sessione(Base):
     robot: Mapped["Robot"] = relationship(back_populates="sessioni")  # noqa: F821
     utente: Mapped["Utente"] = relationship(back_populates="sessioni")  # noqa: F821
     manutenzioni: Mapped[list["Manutenzione"]] = relationship(back_populates="sessione")  # noqa: F821
+    campioni_aggregati: Mapped[list["CampioneAggregato"]] = relationship(back_populates="sessione")  # noqa: F821
