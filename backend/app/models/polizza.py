@@ -22,7 +22,8 @@ class Polizza(Base):
     utente_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), nullable=False, index=True)
     robot_id: Mapped[int] = mapped_column(ForeignKey("robots.id"), nullable=False, index=True)
     tipologia: Mapped[TipologiaPolizza] = mapped_column(
-        Enum(TipologiaPolizza, name="tipologiapolizza"), nullable=False
+        Enum(TipologiaPolizza, name="tipologiapolizza", values_callable=lambda e: [m.value for m in e]),
+        nullable=False,
     )
     canone_base: Mapped[int] = mapped_column(Integer, nullable=False)
     sconto_percentuale: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
