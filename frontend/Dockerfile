@@ -6,6 +6,7 @@ FROM base AS dev
 COPY package*.json ./
 RUN npm ci
 # Source mounted via volume
+CMD ["npm", "run", "dev"]
 
 # ---- build stage ----
 FROM base AS build
