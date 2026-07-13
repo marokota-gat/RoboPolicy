@@ -62,6 +62,17 @@ export function useModificaPolizza(id: number) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: polizzaKeys.detail(id) });
       qc.invalidateQueries({ queryKey: polizzaKeys.storico(id) });
+      qc.invalidateQueries({ queryKey: polizzaKeys.all });
+    },
+  });
+}
+
+export function useEliminaPolizza() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => polizzeApi.elimina(id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: polizzaKeys.all });
     },
   });
 }
