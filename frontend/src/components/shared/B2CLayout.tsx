@@ -1,5 +1,5 @@
-import { Outlet, NavLink } from "react-router-dom";
-import { Home, Activity, FileText, Lightbulb, Settings } from "lucide-react";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { Home, Activity, FileText, Lightbulb, Settings, LogOut } from "lucide-react";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: Home, end: true },
@@ -10,8 +10,29 @@ const NAV_ITEMS = [
 ];
 
 export function B2CLayout() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("role");
+    navigate("/login", { replace: true });
+  }
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-gray-50">
+      {/* Top bar with logout */}
+      <header className="flex h-12 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4">
+        <span className="text-sm font-bold text-primary">RoboPolicy</span>
+        <button
+          onClick={handleLogout}
+          aria-label="Esci"
+          className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors"
+        >
+          <LogOut size={14} />
+          Esci
+        </button>
+      </header>
+
       {/* Page content — leaves space for bottom nav */}
       <main className="flex-1 overflow-y-auto pb-16">
         <Outlet />

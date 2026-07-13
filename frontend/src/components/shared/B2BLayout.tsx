@@ -1,4 +1,4 @@
-import { Outlet, NavLink } from "react-router-dom";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import {
   Bot,
   Users,
@@ -6,9 +6,10 @@ import {
   BarChart3,
   Settings,
   Bell,
-  Search,
   ShieldCheck,
+  LogOut,
 } from "lucide-react";
+import { SearchDropdown } from "../b2b/SearchDropdown";
 
 const NAV_ITEMS = [
   { to: "/b2b/fleet", label: "Parco Robot", icon: Bot },
@@ -20,6 +21,14 @@ const NAV_ITEMS = [
 ];
 
 export function B2BLayout() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("role");
+    navigate("/login", { replace: true });
+  }
+
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
       {/* Sidebar */}
@@ -45,8 +54,15 @@ export function B2BLayout() {
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-gray-200 p-3">
+        <div className="border-t border-gray-200 p-3 space-y-2">
           <p className="text-xs text-gray-400">Operatore B2B</p>
+          <button
+            onClick={handleLogout}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors"
+          >
+            <LogOut size={14} />
+            Esci
+          </button>
         </div>
       </aside>
 
@@ -54,17 +70,7 @@ export function B2BLayout() {
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-gray-200 bg-white px-4">
-          <div className="relative flex-1 max-w-sm">
-            <Search
-              size={15}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400"
-            />
-            <input
-              type="search"
-              placeholder="Cerca paziente, robot..."
-              className="w-full rounded-md border border-gray-200 bg-gray-50 py-1.5 pl-8 pr-3 text-sm placeholder:text-gray-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-          </div>
+          <SearchDropdown />
           <button
             aria-label="Notifiche"
             className="relative rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"
